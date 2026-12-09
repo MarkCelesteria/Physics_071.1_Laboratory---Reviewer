@@ -120,33 +120,33 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
 
       {phase === 'ready' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Configure Mock Exam</h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Questions are drawn across Error Analysis, Length, Vectors, Projectile Motion, Atwood’s Machine,
               Friction, Energy, Hooke’s Law, Torque, Pendulum SHM, and Density.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => startExam(15, 15)}
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold whitespace-nowrap"
               >
-                <Play className="w-4 h-4" />
+                <Play className="w-4 h-4 shrink-0" />
                 <span>Start 15-Question Exam (15 min)</span>
               </button>
               <button
                 type="button"
                 onClick={() => startExam(QUIZ_QUESTIONS.length, 25)}
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold whitespace-nowrap"
               >
-                <Play className="w-4 h-4" />
+                <Play className="w-4 h-4 shrink-0" />
                 <span>Full {QUIZ_QUESTIONS.length}-Question Exam (25 min)</span>
               </button>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
               <History className="w-4 h-4 text-sky-700 dark:text-sky-400" />
               <span>Saved Attempt History</span>
@@ -177,18 +177,18 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
 
       {phase === 'active' && (
         <div className="space-y-5">
-          <div className="sticky top-20 z-20 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-3 flex items-center justify-between gap-4">
+          <div className="sticky top-16 sm:top-20 z-20 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
             <div className="flex items-center gap-2 font-mono text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
-              <Clock className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+              <Clock className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
               <span>{formatTime(secondsLeft)}</span>
             </div>
             <div className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-              Answered {Object.keys(answers).filter((k) => answers[k].trim() !== '').length}/{examQuestions.length}
+              {Object.keys(answers).filter((k) => answers[k].trim() !== '').length}/{examQuestions.length} done
             </div>
             <button
               type="button"
               onClick={gradeExam}
-              className="min-h-[40px] px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap"
+              className="min-h-[44px] px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap"
             >
               Submit Exam
             </button>
@@ -198,12 +198,12 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
             {examQuestions.map((q, idx) => (
               <div
                 key={q.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3"
               >
                 <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   Question {idx + 1} · {ACTIVITY_LABELS[q.activityId]} · {q.type === 'direct' ? 'Identification' : 'MCQ'}
                 </div>
-                <p className="text-base font-medium text-slate-900 dark:text-white">{q.prompt}</p>
+                <p className="text-base font-medium text-slate-900 dark:text-white leading-relaxed">{q.prompt}</p>
 
                 {q.type === 'direct' ? (
                   <input
@@ -211,7 +211,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
                     placeholder="Enter numerical answer + unit or concept..."
                     value={answers[q.id] ?? ''}
                     onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono text-slate-900 dark:text-white"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-base sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -222,13 +222,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
                           key={oIdx}
                           type="button"
                           onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: String(oIdx) }))}
-                          className={`min-h-[44px] px-3.5 py-2 rounded-lg border text-left text-sm flex items-center gap-2.5 ${
+                          className={`min-h-[48px] px-3.5 py-2.5 rounded-lg border text-left text-sm flex items-center gap-2.5 ${
                             selected
                               ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 font-semibold'
                               : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                           }`}
                         >
-                          <span className="font-mono text-xs font-bold">{['A', 'B', 'C', 'D'][oIdx]}.</span>
+                          <span className="font-mono text-xs font-bold shrink-0">{['A', 'B', 'C', 'D'][oIdx]}.</span>
                           <span>{opt}</span>
                         </button>
                       );
@@ -243,8 +243,8 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
 
       {phase === 'results' && latestResult && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-mono text-sky-700 dark:text-sky-400">Exam Results</div>
                 <h2 className="text-3xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
@@ -254,7 +254,7 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
               <button
                 type="button"
                 onClick={() => setPhase('ready')}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>New Mock Exam</span>

@@ -60,7 +60,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   return (
     <div className="space-y-8">
       {/* Hero Banner */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8">
         <div className="max-w-3xl space-y-3">
           <div className="text-xs font-medium text-sky-700 dark:text-sky-400">
             PHYS 101L · Offline Lab Workbook &amp; Exam Reviewer · Error Analysis &amp; Activities 1–10
@@ -75,40 +75,40 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
 
         {/* Quick Launch Controls */}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-5 sm:mt-6 grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => onNavigate('examples')}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            <Calculator className="w-4 h-4" />
-            <span>Practice Generator ({PROBLEM_TEMPLATES.length} Sets)</span>
+            <Calculator className="w-4 h-4 shrink-0" />
+            <span>Practice ({PROBLEM_TEMPLATES.length} Sets)</span>
           </button>
 
           <button
             type="button"
             onClick={() => onLaunchQuizPreset({ type: 'direct', missedOnly: false, activityId: 'all' })}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
           >
-            <Target className="w-4 h-4 text-sky-700 dark:text-sky-400" />
+            <Target className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
             <span>Identification Drill</span>
           </button>
 
           <button
             type="button"
             onClick={() => onLaunchQuizPreset({ type: 'all', missedOnly: true, activityId: 'all' })}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
           >
-            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
             <span>Review Missed ({missedCount})</span>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('mockexam')}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
           >
-            <Timer className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <Timer className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>Timed Mock Exam</span>
           </button>
         </div>
@@ -167,14 +167,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
       {/* Lab Activities Grid (Intro + Activities 1–10) */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Laboratory Activities (Intro &amp; Activities 1–10)
           </h2>
           <button
             type="button"
             onClick={() => onNavigate('quicksheet')}
-            className="text-sm font-medium text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+            className="min-h-[44px] text-sm font-medium text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center gap-1 whitespace-nowrap"
           >
             <span>Open Formula Quick Sheet</span>
             <ArrowRight className="w-4 h-4" />
@@ -217,11 +217,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenLesson(lesson.id)}
-                    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline px-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>Lesson</span>
@@ -231,7 +231,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenExamplesForLesson(lesson.id)}
-                      className="min-h-[36px] inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+                      className="min-h-[44px] inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-1"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       <span>Practice ({problemCount})</span>
@@ -244,7 +244,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                       onClick={() =>
                         onLaunchQuizPreset({ activityId: lesson.activityId, type: 'all', missedOnly: false })
                       }
-                      className="min-h-[36px] inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                      className="min-h-[44px] inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-1"
                     >
                       <ClipboardCheck className="w-3.5 h-3.5" />
                       <span>Quiz ({quizCount})</span>

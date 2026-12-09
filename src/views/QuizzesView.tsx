@@ -64,7 +64,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         <button
           type="button"
           onClick={onResetQuizProgress}
-          className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 self-start sm:self-auto whitespace-nowrap"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 self-start sm:self-auto whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset Quiz Answers</span>
@@ -72,8 +72,8 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
       </div>
 
       {/* Filters Toolbar */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           {/* Activity Filter */}
           <select
             aria-label="Filter quiz questions by activity"
@@ -82,7 +82,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
               const val = e.target.value === 'all' ? 'all' : (Number(e.target.value) as ActivityId);
               onChangeActivityFilter(val);
             }}
-            className="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-medium text-slate-800 dark:text-slate-100"
+            className="w-full sm:w-auto min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm sm:text-xs font-medium text-slate-800 dark:text-slate-100"
           >
             <option value="all">All Activities</option>
             {(Object.keys(ACTIVITY_LABELS) as unknown as ActivityId[]).map((actId) => (
@@ -93,7 +93,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
           </select>
 
           {/* Type Filter */}
-          <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             {(
               [
                 { id: 'direct', label: 'Identification' },
@@ -105,7 +105,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => onChangeTypeFilter(t.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                className={`min-h-[40px] px-2 sm:px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap truncate ${
                   typeFilter === t.id
                     ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
@@ -121,7 +121,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
         <button
           type="button"
           onClick={() => onChangeMissedOnly(!missedOnly)}
-          className={`min-h-[38px] px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
+          className={`w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap text-center ${
             missedOnly
               ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200'
               : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -147,10 +147,10 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
             return (
               <div
                 key={q.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                     <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
                       Q{idx + 1} · {ACTIVITY_LABELS[q.activityId]}
                     </span>
@@ -162,9 +162,9 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenLesson(q.lessonId)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-sky-700 dark:text-sky-400 hover:underline px-1 -mx-1"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
+                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
                     <span>Source Activity</span>
                   </button>
                 </div>
@@ -184,7 +184,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                       placeholder="Type answer (value + unit, or concept)..."
                       value={draftInputs[q.id] ?? saved?.answer ?? ''}
                       onChange={(e) => setDraftInputs((prev) => ({ ...prev, [q.id]: e.target.value }))}
-                      className="flex-1 min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="flex-1 min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-base sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                     <button
                       type="submit"
@@ -215,7 +215,7 @@ export const QuizzesView: React.FC<QuizzesViewProps> = ({
                           key={oIdx}
                           type="button"
                           onClick={() => onSubmitAnswer(q.id, String(oIdx), oIdx === q.correctIndex)}
-                          className={`min-h-[44px] px-4 py-2.5 rounded-lg border text-left text-sm transition-colors flex items-center gap-3 ${btnStyle}`}
+                          className={`min-h-[48px] px-4 py-2.5 rounded-lg border text-left text-sm transition-colors flex items-center gap-3 ${btnStyle}`}
                         >
                           <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">
                             {letter}.

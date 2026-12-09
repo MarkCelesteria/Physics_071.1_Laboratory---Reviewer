@@ -165,18 +165,18 @@ export default function App() {
     <div className="min-h-screen overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Locked Sticky Single-Row Top Bar */}
       <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 sm:gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2.5 sm:gap-8">
           <button
             type="button"
             onClick={() => switchTab('overview', true)}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
             PHYS 101L
           </button>
 
           <nav
             aria-label="Primary study navigation"
-            className="flex items-center gap-1 sm:gap-5 overflow-x-auto no-scrollbar py-1"
+            className="flex items-center gap-1 sm:gap-5 overflow-x-auto no-scrollbar min-w-0 flex-1 sm:flex-initial"
           >
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.id;
@@ -185,7 +185,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => switchTab(item.id)}
-                  className={`px-2 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                  className={`min-h-[44px] inline-flex items-center px-2.5 sm:px-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                     active
                       ? 'border-sky-700 dark:border-sky-400 text-sky-800 dark:text-sky-300 font-semibold'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -202,7 +202,7 @@ export default function App() {
               type="button"
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -211,7 +211,7 @@ export default function App() {
       </header>
 
       {/* Main Content: All 7 Views Kept Mounted (hidden when inactive) */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-24">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-28">
         <div className={activeTab === 'overview' ? 'block' : 'hidden'}>
           <OverviewView
             studyState={studyState}

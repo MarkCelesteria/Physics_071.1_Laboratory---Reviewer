@@ -135,8 +135,8 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
       </div>
 
       {/* Main Lesson Article */}
-      <article className="flex-1 min-w-0 space-y-6">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+      <article className="flex-1 min-w-0 w-full max-w-full space-y-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8 space-y-6">
           {/* Top Metadata & Mark as Reviewed Toggle */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-2">
@@ -176,28 +176,28 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             <button
               type="button"
               onClick={() => jumpToSection(`sec-obj-${activeLesson.id}`)}
-              className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+              className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
             >
               Objectives &amp; Diagram
             </button>
             <button
               type="button"
               onClick={() => jumpToSection(`sec-theory-${activeLesson.id}`)}
-              className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+              className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
             >
               Formulas &amp; Data
             </button>
             <button
               type="button"
               onClick={() => jumpToSection(`sec-ladder-${activeLesson.id}`)}
-              className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+              className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
             >
               Ladder Solution
             </button>
             <button
               type="button"
               onClick={() => jumpToSection(`sec-traps-${activeLesson.id}`)}
-              className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+              className="min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
             >
               Exam Traps
             </button>
@@ -369,36 +369,36 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
         </div>
 
         {/* Bottom Lesson Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2.5 sm:gap-3 pt-2">
           <button
             type="button"
             disabled={!prevLesson}
             onClick={() => prevLesson && onSelectLesson(prevLesson.id)}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Previous Activity</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onPracticeActivityQuiz(activeLesson.activityId)}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold whitespace-nowrap"
-          >
-            <ClipboardCheck className="w-4 h-4" />
-            <span>
-              Quiz {activeLesson.lessonNumber === 0 ? 'Error Analysis' : `Activity ${activeLesson.lessonNumber}`}
-            </span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>Previous</span>
           </button>
 
           <button
             type="button"
             disabled={!nextLesson}
             onClick={() => nextLesson && onSelectLesson(nextLesson.id)}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap sm:order-3"
           >
-            <span>Next Activity</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Next</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onPracticeActivityQuiz(activeLesson.activityId)}
+            className="col-span-2 sm:col-span-1 sm:order-2 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-sm font-semibold whitespace-nowrap"
+          >
+            <ClipboardCheck className="w-4 h-4 shrink-0" />
+            <span>
+              Quiz {activeLesson.lessonNumber === 0 ? 'Error Analysis' : `Activity ${activeLesson.lessonNumber}`}
+            </span>
           </button>
         </div>
       </article>

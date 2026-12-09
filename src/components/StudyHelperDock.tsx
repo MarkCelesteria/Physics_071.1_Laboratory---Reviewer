@@ -30,8 +30,8 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
         if (rect && rect.width > 0) {
           setSelectedSnippet({
             text,
-            x: Math.min(window.innerWidth - 180, Math.max(16, rect.left)),
-            y: Math.max(72, rect.top - 44),
+            x: Math.min(Math.max(12, window.innerWidth - 220), Math.max(12, rect.left)),
+            y: Math.min(Math.max(64, window.innerHeight - 130), Math.max(64, rect.top - 48)),
           });
           return;
         }
@@ -98,14 +98,14 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
           <button
             type="button"
             onClick={() => handleOpenBookSearch(selectedSnippet.text)}
-            className="px-2.5 py-1 rounded-md text-xs font-medium text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 whitespace-nowrap"
+            className="min-h-[36px] px-2.5 py-1 rounded-md text-xs font-medium text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 whitespace-nowrap"
           >
             Search Workbook
           </button>
           <button
             type="button"
             onClick={() => handleSheetSearch(selectedSnippet.text)}
-            className="px-2.5 py-1 rounded-md text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 whitespace-nowrap"
+            className="min-h-[36px] px-2.5 py-1 rounded-md text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 whitespace-nowrap"
           >
             Jump Sheet
           </button>
@@ -113,19 +113,19 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
       )}
 
       {/* Compact Fixed Bottom Search Dock (No Chatbot!) */}
-      <div className="study-dock fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3 sm:px-6 py-2.5">
+      <div className="study-dock fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3 sm:px-6 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="max-w-6xl mx-auto flex items-center gap-2">
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search formulas, lessons, examples, or sheet..."
+              placeholder="Search formulas, lessons, sheet..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleOpenBookSearch();
               }}
-              className="w-full min-h-[40px] pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>
 
@@ -133,7 +133,7 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
             type="button"
             onClick={() => handleOpenBookSearch()}
             aria-label="Workbook Search"
-            className="min-h-[40px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0"
           >
             <BookOpen className="w-4 h-4" />
             <span className="hidden sm:inline">Workbook Search</span>
@@ -143,7 +143,7 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
             type="button"
             onClick={() => handleSheetSearch()}
             aria-label="Sheet Search"
-            className="min-h-[40px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0"
           >
             <FileSearch className="w-4 h-4 text-sky-700 dark:text-sky-400" />
             <span className="hidden sm:inline">Sheet Search</span>
@@ -154,22 +154,22 @@ export const StudyHelperDock: React.FC<StudyHelperDockProps> = ({
       {/* Offline Workbook & Reference Search Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-          <div className="w-full max-w-3xl max-h-[85vh] rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+          <div className="w-full max-w-3xl max-h-[88vh] rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
+            <div className="p-3 sm:p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
               <Search className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
               <input
                 type="text"
                 autoFocus
-                placeholder="Search lessons, problem sets, formulas, or common lab Q&A..."
+                placeholder="Search lessons, problem sets, formulas, or lab Q&A..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="flex-1 bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none"
+                className="flex-1 min-h-[44px] bg-transparent text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none"
               />
               <button
                 type="button"
                 aria-label="Close search drawer"
                 onClick={() => setDrawerOpen(false)}
-                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
               >
                 <X className="w-5 h-5" />
               </button>

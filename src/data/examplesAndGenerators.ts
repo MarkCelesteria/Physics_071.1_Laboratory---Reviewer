@@ -1,4 +1,4 @@
-import { GeneratedProblemInstance, ProblemTemplate } from '../types/study';
+import { DataTableCell, GeneratedProblemInstance, ProblemAnswerField, ProblemTemplate } from '../types/study';
 
 function roundTo(val: number, decimals: number): number {
   const factor = Math.pow(10, decimals);
@@ -26,7 +26,10 @@ function buildLeastSquaresInstance(
   xUnit: string,
   yUnit: string,
   contextDesc: string,
-  decimals = 4
+  decimals = 4,
+  dataTable?: GeneratedProblemInstance['dataTable'],
+  extraAnswerFields: ProblemAnswerField[] = [],
+  practiceGivenList?: string[]
 ): GeneratedProblemInstance {
   const delta = n * sumX2 - sumX * sumX;
   const numM = n * sumXY - sumX * sumY;
@@ -43,7 +46,10 @@ function buildLeastSquaresInstance(
       `Σxᵢ² = ${sumX2} ${xUnit}²`,
       `Σxᵢyᵢ = ${sumXY} ${xUnit}·${yUnit}`,
     ],
+    practiceGivenList,
+    dataTable,
     answerFields: [
+      ...extraAnswerFields,
       {
         key: 'm',
         label: 'Slope (m)',
@@ -105,6 +111,14 @@ function buildLengthInstance(
       `Vernier scale: fixed mark before zero = ${fixedMm.toFixed(1)} mm, coinciding vernier mark = ${coincidingLine}`,
       `Micrometer: sleeve reading = ${sleeveMm.toFixed(2)} mm, thimble mark = ${thimbleDiv}, interpolation = ${interpMm.toFixed(3)} mm`,
     ],
+    dataTable: {
+      title: 'Instrument Scale Readings',
+      headers: ['Instrument', 'Scale / Pitch', 'Subdivisions', 'Main / Sleeve Mark', 'Coinciding / Thimble', 'Interp'],
+      rows: [
+        ['Vernier Caliper', `${S} mm/div`, `${nVernier} vernier div`, `${fixedMm.toFixed(1)} mm`, `k = ${coincidingLine}`, '—'],
+        ['Micrometer Caliper', '0.50 mm pitch', '50 thimble div', `${sleeveMm.toFixed(2)} mm`, `${thimbleDiv} div`, `+${interpMm.toFixed(3)} mm`],
+      ],
+    },
     answerFields: [
       { key: 'vernier', label: 'Vernier Reading', unit: 'mm', expectedValue: vernierReading, tolerance: 0.02, decimals: 2 },
       { key: 'micro', label: 'Micrometer Reading', unit: 'mm', expectedValue: microReading, tolerance: 0.005, decimals: 3 },
@@ -167,6 +181,14 @@ function buildTwoVectorInstance(fA: number, thetaA: number, fB: number, thetaB: 
       `F_B = ${fB} N at ${thetaB}°`,
       `Angle between tails = ${tailAngle}° → Triangle interior angle C = 180° − ${tailAngle}° = ${interiorC}°`,
     ],
+    dataTable: {
+      title: 'Force Table Input Vectors',
+      headers: ['Force Vector', 'Magnitude (N)', 'Standard Angle θ (°)'],
+      rows: [
+        ['F_A', String(fA), `${thetaA}°`],
+        ['F_B', String(fB), `${thetaB}°`],
+      ],
+    },
     answerFields: [
       { key: 'R', label: 'Resultant Magnitude (R)', unit: 'N', expectedValue: roundTo(R, 2), tolerance: 1.5, decimals: 2 },
       { key: 'alpha', label: 'Triangle Angle α (opp. F_B)', unit: 'deg', expectedValue: roundTo(alpha, 2), tolerance: 0.8, decimals: 2 },
@@ -216,9 +238,27 @@ function buildThreeVectorInstance(
 
   return {
     prompt:
-      'Use the Component Method to find the horizontal sum F_Rx, vertical sum F_Ry, resultant magnitude F_R, and standard resultant angle θ_R (0°–360°) of the three concurrent forces.',
+      'Use the Component Method to complete the force-resolution table (Fₓ, Fᵧ, and sums F_Rx, F_Ry), then find the resultant magnitude F_R and standard resultant angle θ_R (0°–360°).',
     givenList: [`F₁ = ${f1} N at ${t1}°`, `F₂ = ${f2} N at ${t2}°`, `F₃ = ${f3} N at ${t3}°`],
+    dataTable: {
+      title: 'Component Method Resolution Table (Calculate Fₓ, Fᵧ & Totals)',
+      headers: ['Force Vector', 'Magnitude (N)', 'Direction θ (°)', 'Fₓ = F cos θ (N)', 'Fᵧ = F sin θ (N)'],
+      rows: [
+        ['F₁', String(f1), `${t1}°`, { inputKey: 'f1x', exampleValue: fmt(f1x, 2), placeholder: 'F₁ₓ', decimals: 2 }, { inputKey: 'f1y', exampleValue: fmt(f1y, 2), placeholder: 'F₁ᵧ', decimals: 2 }],
+        ['F₂', String(f2), `${t2}°`, { inputKey: 'f2x', exampleValue: fmt(f2x, 2), placeholder: 'F₂ₓ', decimals: 2 }, { inputKey: 'f2y', exampleValue: fmt(f2y, 2), placeholder: 'F₂ᵧ', decimals: 2 }],
+        ['F₃', String(f3), `${t3}°`, { inputKey: 'f3x', exampleValue: fmt(f3x, 2), placeholder: 'F₃ₓ', decimals: 2 }, { inputKey: 'f3y', exampleValue: fmt(f3y, 2), placeholder: 'F₃ᵧ', decimals: 2 }],
+        ['Totals (F_Rx, F_Ry)', '—', '—', { inputKey: 'rx', exampleValue: fmt(rx, 2), placeholder: 'ΣFₓ', decimals: 2 }, { inputKey: 'ry', exampleValue: fmt(ry, 2), placeholder: 'ΣFᵧ', decimals: 2 }],
+      ],
+    },
     answerFields: [
+      { key: 'f1x', label: 'F₁ₓ', unit: 'N', expectedValue: roundTo(f1x, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'f1y', label: 'F₁ᵧ', unit: 'N', expectedValue: roundTo(f1y, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'f2x', label: 'F₂ₓ', unit: 'N', expectedValue: roundTo(f2x, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'f2y', label: 'F₂ᵧ', unit: 'N', expectedValue: roundTo(f2y, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'f3x', label: 'F₃ₓ', unit: 'N', expectedValue: roundTo(f3x, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'f3y', label: 'F₃ᵧ', unit: 'N', expectedValue: roundTo(f3y, 2), tolerance: 0.6, decimals: 2 },
+      { key: 'rx', label: 'F_Rx (ΣFₓ)', unit: 'N', expectedValue: roundTo(rx, 2), tolerance: 1.0, decimals: 2 },
+      { key: 'ry', label: 'F_Ry (ΣFᵧ)', unit: 'N', expectedValue: roundTo(ry, 2), tolerance: 1.0, decimals: 2 },
       { key: 'fr', label: 'Resultant Magnitude (F_R)', unit: 'N', expectedValue: roundTo(fr, 2), tolerance: 1.5, decimals: 2 },
       { key: 'thetaR', label: 'Resultant Angle (θ_R)', unit: 'deg', expectedValue: roundTo(thetaR, 2), tolerance: 1.0, decimals: 2 },
     ],
@@ -420,6 +460,14 @@ function buildTorqueSimultaneousInstance(
       `W₂ position x₂ = ${pos2} cm  (lever arm = ${arm2.toFixed(1)} cm)`,
       `Added mass m_add = ${addedMass} g; new balance position x₃ = ${pos3} cm  (lever arm = ${arm3.toFixed(1)} cm)`,
     ],
+    dataTable: {
+      title: `Meter Stick Equilibrium Trials (Pivot c.g. = ${cg} cm)`,
+      headers: ['Balance Trial', 'Left Load & Mark', 'Right Load', 'Right Balance Mark'],
+      rows: [
+        ['Trial 1 (Initial)', `W₁ at ${pos1} cm`, 'W₂', `${pos2.toFixed(1)} cm`],
+        ['Trial 2 (+m_add)', `W₁ at ${pos1} cm`, `W₂ + ${addedMass} g`, `${pos3.toFixed(1)} cm`],
+      ],
+    },
     answerFields: [
       { key: 'w2', label: 'Unknown Mass W₂', unit: 'g', expectedValue: roundTo(w2, 2), tolerance: 1.0, decimals: 2 },
       { key: 'w1', label: 'Unknown Mass W₁', unit: 'g', expectedValue: roundTo(w1, 2), tolerance: 1.0, decimals: 2 },
@@ -486,24 +534,105 @@ function buildStickMassInstance(
   };
 }
 
-function buildPendulumInstance(L: number, cycles: number, tTotal: number, slopeCm: number): GeneratedProblemInstance {
+function buildPendulumInstance(
+  L: number,
+  cycles: number,
+  tTotal: number,
+  slopeCm: number,
+  runs?: { L: number; cycles: number; tTotal: number }[]
+): GeneratedProblemInstance {
   const T = tTotal / cycles;
   const T2 = T * T;
   const gCm = (4 * Math.PI * Math.PI) / slopeCm;
   const gM = gCm / 100;
   const pctDiff = (Math.abs(gCm - 980) / 980) * 100;
 
+  const extraFields: ProblemAnswerField[] = [];
+  let sumL = 0;
+  let sumT2 = 0;
+  let sumLT2 = 0;
+
+  const tableRows: DataTableCell[][] = runs
+    ? runs.map((r, idx): DataTableCell[] => {
+        const runT = r.tTotal / r.cycles;
+        const runT2 = runT * runT;
+        const runLT2 = r.L * runT2;
+        sumL += r.L;
+        sumT2 += roundTo(runT2, 4);
+        sumLT2 += roundTo(runLT2, 2);
+
+        const isTarget = r.L === L;
+        const keyT = isTarget ? 'T' : `T_${r.L}`;
+        const keyT2 = isTarget ? 'T2' : `T2_${r.L}`;
+        const keyLT2 = `LT2_${r.L}`;
+
+        if (!isTarget) {
+          extraFields.push(
+            { key: keyT, label: `T (${r.L} cm)`, unit: 's', expectedValue: roundTo(runT, 4), tolerance: 0.006, decimals: 4 },
+            { key: keyT2, label: `T² (${r.L} cm)`, unit: 's²', expectedValue: roundTo(runT2, 4), tolerance: 0.025, decimals: 4 }
+          );
+        }
+        extraFields.push({
+          key: keyLT2,
+          label: `L·T² (${r.L} cm)`,
+          unit: 'cm·s²',
+          expectedValue: roundTo(runLT2, 2),
+          tolerance: Math.max(0.6, runLT2 * 0.015),
+          decimals: 2,
+        });
+
+        return [
+          isTarget ? `${idx + 1} (Target)` : String(idx + 1),
+          String(r.L),
+          String(r.cycles),
+          r.tTotal.toFixed(2),
+          { inputKey: keyT, exampleValue: fmt(runT, 4), placeholder: 'T', decimals: 4 },
+          { inputKey: keyT2, exampleValue: fmt(runT2, 4), placeholder: 'T²', decimals: 4 },
+          { inputKey: keyLT2, exampleValue: fmt(runLT2, 2), placeholder: 'L·T²', decimals: 2 },
+        ];
+      })
+    : [];
+
+  if (runs && runs.length > 0) {
+    extraFields.push(
+      { key: 'sumL', label: 'ΣL', unit: 'cm', expectedValue: sumL, tolerance: 0.5, decimals: 0 },
+      { key: 'sumT2', label: 'ΣT²', unit: 's²', expectedValue: roundTo(sumT2, 4), tolerance: 0.06, decimals: 4 },
+      { key: 'sumLT2', label: 'Σ(L·T²)', unit: 'cm·s²', expectedValue: roundTo(sumLT2, 2), tolerance: 2.0, decimals: 2 }
+    );
+    tableRows.push([
+      `Totals (N = ${runs.length})`,
+      { inputKey: 'sumL', exampleValue: String(sumL), placeholder: 'ΣL', decimals: 0 },
+      '—',
+      '—',
+      '—',
+      { inputKey: 'sumT2', exampleValue: fmt(sumT2, 4), placeholder: 'ΣT²', decimals: 4 },
+      { inputKey: 'sumLT2', exampleValue: fmt(sumLT2, 2), placeholder: 'Σ(L·T²)', decimals: 2 },
+    ]);
+  }
+
   return {
     prompt:
-      'In a Simple Pendulum experiment, a pendulum of length L completes N_cycles oscillations in total time t_total. Separately, a least-squares fit of T² (s²) vs. L (cm) yields slope m. Compute: (1) period T, (2) T², (3) experimental g in cm/s² from slope m, and (4) % difference vs. 980 cm/s².',
+      'In a Simple Pendulum experiment, keep the measured lengths, cycles, and total times from Table 9.1, calculate every row’s T, T², and L·T² plus the dataset Totals inside the table, and determine experimental g in cm/s² and its % difference vs. 980 cm/s².',
     givenList: [
-      `Pendulum length L = ${L} cm`,
+      `Target pendulum length L = ${L} cm`,
       `Time for ${cycles} complete vibrations t_total = ${tTotal.toFixed(2)} s`,
       `Least-squares slope of T² vs. L: m = ${slopeCm.toFixed(5)} s²/cm`,
     ],
+    practiceGivenList: [
+      `Measured runs: N = ${runs?.length ?? 6} lengths (${cycles} cycles per run)`,
+      `Least-squares slope of T² vs. L: m = ${slopeCm.toFixed(5)} s²/cm`,
+    ],
+    dataTable: runs
+      ? {
+          title: `Pendulum Multi-Length Timing Data (${cycles} Cycles per Run)`,
+          headers: ['Run', 'Length L (cm)', 'Cycles (N)', 'Total Time t (s)', 'Period T (s)', 'T² (s²)', 'L·T² (cm·s²)'],
+          rows: tableRows,
+        }
+      : undefined,
     answerFields: [
       { key: 'T', label: 'Period (T)', unit: 's', expectedValue: roundTo(T, 4), tolerance: 0.005, decimals: 4 },
       { key: 'T2', label: 'T²', unit: 's²', expectedValue: roundTo(T2, 4), tolerance: 0.02, decimals: 4 },
+      ...extraFields,
       { key: 'gCm', label: 'Experimental g', unit: 'cm/s²', expectedValue: roundTo(gCm, 1), tolerance: 5.0, decimals: 1 },
       { key: 'pct', label: '% Difference', unit: '%', expectedValue: roundTo(pctDiff, 2), tolerance: 0.5, decimals: 2 },
     ],
@@ -545,6 +674,18 @@ function buildDensityInstance(
       `Cylinder: r = ${rCyl.toFixed(2)} cm, h = ${hCyl.toFixed(2)} cm, mass m = ${mCyl.toFixed(1)} g`,
       `Light solid (Archimedes): R₁ = ${R1.toFixed(1)} g, R₂ = ${R2.toFixed(1)} g, R₃ = ${R3.toFixed(1)} g`,
     ],
+    dataTable: {
+      title: 'Density Lab Measurements (Direct & Archimedes Sinker)',
+      headers: ['Method / Part', 'Measured Quantity', 'Value'],
+      rows: [
+        ['Part A: Solid Cylinder', 'Radius (r)', `${rCyl.toFixed(2)} cm`],
+        ['Part A: Solid Cylinder', 'Height (h)', `${hCyl.toFixed(2)} cm`],
+        ['Part A: Solid Cylinder', 'Mass (m)', `${mCyl.toFixed(1)} g`],
+        ['Part B: Light Solid', 'R₁ (solid in air)', `${R1.toFixed(1)} g`],
+        ['Part B: Light Solid', 'R₂ (sinker in water, solid in air)', `${R2.toFixed(1)} g`],
+        ['Part B: Light Solid', 'R₃ (sinker & solid both submerged)', `${R3.toFixed(1)} g`],
+      ],
+    },
     answerFields: [
       { key: 'vCyl', label: 'Cylinder Volume (V)', unit: 'cm³', expectedValue: roundTo(vCyl, 2), tolerance: 0.6, decimals: 2 },
       { key: 'rhoCyl', label: 'Cylinder Density (ρ_cyl)', unit: 'g/cm³', expectedValue: roundTo(rhoCyl, 2), tolerance: 0.04, decimals: 2 },
@@ -578,17 +719,69 @@ export const PROBLEM_TEMPLATES: ProblemTemplate[] = [
     difficulty: 'Multi-Step',
     conceptTag: 'Linear Regression & Slope',
     examTip: 'Always compute Δ = NΣx² − (Σx)² first so you can reuse it in both m and b.',
-    originalProblem: buildLeastSquaresInstance(
-      9,
-      450.0,
-      12.44,
-      28500,
-      779.3,
-      'cm',
-      'V',
-      'A student measures potential difference V (in V) at 9 positions x (in cm) along a current-carrying wire. Using the Method of Least Squares summations below, compute the slope m and y-intercept b of V = mx + b.',
-      4
-    ),
+    originalProblem: (() => {
+      const points = [
+        { x: 10.0, y: 0.37 },
+        { x: 20.0, y: 0.58 },
+        { x: 30.0, y: 0.83 },
+        { x: 40.0, y: 1.15 },
+        { x: 50.0, y: 1.36 },
+        { x: 60.0, y: 1.62 },
+        { x: 70.0, y: 1.9 },
+        { x: 80.0, y: 2.18 },
+        { x: 90.0, y: 2.45 },
+      ];
+      const extraFields: ProblemAnswerField[] = [];
+      const rows: DataTableCell[][] = points.map((pt, idx) => {
+        const i = idx + 1;
+        const x2 = pt.x * pt.x;
+        const xy = roundTo(pt.x * pt.y, 2);
+        const kX2 = `x2_${i}`;
+        const kXY = `xy_${i}`;
+        extraFields.push(
+          { key: kX2, label: `x${i}²`, unit: 'cm²', expectedValue: x2, tolerance: 0.5, decimals: 0 },
+          { key: kXY, label: `x${i}V${i}`, unit: 'cm·V', expectedValue: xy, tolerance: 0.15, decimals: 2 }
+        );
+        return [
+          String(i),
+          pt.x.toFixed(1),
+          pt.y.toFixed(2),
+          { inputKey: kX2, exampleValue: String(x2), placeholder: 'x²', decimals: 0 },
+          { inputKey: kXY, exampleValue: xy.toFixed(2), placeholder: 'x·V', decimals: 2 },
+        ];
+      });
+      extraFields.push(
+        { key: 'sumX', label: 'Σxᵢ', unit: 'cm', expectedValue: 450.0, tolerance: 0.5, decimals: 1 },
+        { key: 'sumY', label: 'ΣVᵢ', unit: 'V', expectedValue: 12.44, tolerance: 0.05, decimals: 2 },
+        { key: 'sumX2', label: 'Σxᵢ²', unit: 'cm²', expectedValue: 28500, tolerance: 1.0, decimals: 0 },
+        { key: 'sumXY', label: 'ΣxᵢVᵢ', unit: 'cm·V', expectedValue: 779.3, tolerance: 0.5, decimals: 2 }
+      );
+      rows.push([
+        'Totals (Σ)',
+        { inputKey: 'sumX', exampleValue: '450.0', placeholder: 'Σx', decimals: 1 },
+        { inputKey: 'sumY', exampleValue: '12.44', placeholder: 'ΣV', decimals: 2 },
+        { inputKey: 'sumX2', exampleValue: '28500', placeholder: 'Σx²', decimals: 0 },
+        { inputKey: 'sumXY', exampleValue: '779.30', placeholder: 'Σ(xV)', decimals: 2 },
+      ]);
+      return buildLeastSquaresInstance(
+        9,
+        450.0,
+        12.44,
+        28500,
+        779.3,
+        'cm',
+        'V',
+        'A student measures potential difference V (in V) at 9 positions x (in cm) along a current-carrying wire. Compute every row’s xᵢ² and xᵢVᵢ plus all column Totals in the table, then calculate the slope m and y-intercept b of V = mx + b.',
+        4,
+        {
+          title: 'Wire Potential Difference Data (N = 9)',
+          headers: ['Trial i', 'Position xᵢ (cm)', 'Voltage Vᵢ (V)', 'xᵢ² (cm²)', 'xᵢVᵢ (cm·V)'],
+          rows,
+        },
+        extraFields,
+        ['N = 9 measured (xᵢ, Vᵢ) pairs shown in the table']
+      );
+    })(),
     generateVariant: () => {
       const n = randChoice([6, 7, 8, 9]);
       const trueM = roundTo(0.018 + Math.random() * 0.025, 4);
@@ -597,25 +790,66 @@ export const PROBLEM_TEMPLATES: ProblemTemplate[] = [
         sy = 0,
         sx2 = 0,
         sxy = 0;
+      const extraFields: ProblemAnswerField[] = [];
+      const rows: DataTableCell[][] = [];
       for (let i = 1; i <= n; i++) {
         const x = i * 10;
         const noise = (Math.random() - 0.5) * 0.06;
         const y = roundTo(trueM * x + trueB + noise, 2);
+        const x2 = x * x;
+        const xy = roundTo(x * y, 2);
         sx += x;
         sy += y;
-        sx2 += x * x;
-        sxy += x * y;
+        sx2 += x2;
+        sxy += xy;
+        const kX2 = `x2_${i}`;
+        const kXY = `xy_${i}`;
+        extraFields.push(
+          { key: kX2, label: `x${i}²`, unit: 'cm²', expectedValue: x2, tolerance: 0.5, decimals: 0 },
+          { key: kXY, label: `x${i}V${i}`, unit: 'cm·V', expectedValue: xy, tolerance: 0.15, decimals: 2 }
+        );
+        rows.push([
+          String(i),
+          x.toFixed(1),
+          y.toFixed(2),
+          { inputKey: kX2, exampleValue: String(x2), placeholder: 'x²', decimals: 0 },
+          { inputKey: kXY, exampleValue: xy.toFixed(2), placeholder: 'x·V', decimals: 2 },
+        ]);
       }
+      const sumXRounded = roundTo(sx, 1);
+      const sumYRounded = roundTo(sy, 2);
+      const sumX2Rounded = roundTo(sx2, 1);
+      const sumXYRounded = roundTo(sxy, 2);
+      extraFields.push(
+        { key: 'sumX', label: 'Σxᵢ', unit: 'cm', expectedValue: sumXRounded, tolerance: 0.5, decimals: 1 },
+        { key: 'sumY', label: 'ΣVᵢ', unit: 'V', expectedValue: sumYRounded, tolerance: 0.05, decimals: 2 },
+        { key: 'sumX2', label: 'Σxᵢ²', unit: 'cm²', expectedValue: sumX2Rounded, tolerance: 1.0, decimals: 0 },
+        { key: 'sumXY', label: 'ΣxᵢVᵢ', unit: 'cm·V', expectedValue: sumXYRounded, tolerance: 0.5, decimals: 2 }
+      );
+      rows.push([
+        'Totals (Σ)',
+        { inputKey: 'sumX', exampleValue: sumXRounded.toFixed(1), placeholder: 'Σx', decimals: 1 },
+        { inputKey: 'sumY', exampleValue: sumYRounded.toFixed(2), placeholder: 'ΣV', decimals: 2 },
+        { inputKey: 'sumX2', exampleValue: String(sumX2Rounded), placeholder: 'Σx²', decimals: 0 },
+        { inputKey: 'sumXY', exampleValue: sumXYRounded.toFixed(2), placeholder: 'Σ(xV)', decimals: 2 },
+      ]);
       return buildLeastSquaresInstance(
         n,
-        roundTo(sx, 1),
-        roundTo(sy, 2),
-        roundTo(sx2, 1),
-        roundTo(sxy, 2),
+        sumXRounded,
+        sumYRounded,
+        sumX2Rounded,
+        sumXYRounded,
         'cm',
         'V',
-        `A student measures potential difference V at ${n} equally spaced positions x along a wire. Using the summations below, apply the Method of Least Squares to find slope m and y-intercept b.`,
-        4
+        `A student measures potential difference V at ${n} equally spaced positions x along a wire. Compute every row’s xᵢ² and xᵢVᵢ plus all column Totals in the table, then solve for slope m and y-intercept b.`,
+        4,
+        {
+          title: `Generated Wire Potential Measurements (N = ${n})`,
+          headers: ['Trial i', 'Position xᵢ (cm)', 'Voltage Vᵢ (V)', 'xᵢ² (cm²)', 'xᵢVᵢ (cm·V)'],
+          rows,
+        },
+        extraFields,
+        [`N = ${n} measured (xᵢ, Vᵢ) pairs shown in the table`]
       );
     },
   },
@@ -775,17 +1009,67 @@ export const PROBLEM_TEMPLATES: ProblemTemplate[] = [
     difficulty: 'Multi-Step',
     conceptTag: 'Elasticity & Spring Constant',
     examTip: 'In F = kx, plotting Load F (N) as y and Displacement x (m) as x makes the slope directly equal k (N/m).',
-    originalProblem: buildLeastSquaresInstance(
-      5,
-      0.0825,
-      15.0,
-      0.001642,
-      0.3005,
-      'm',
-      'N',
-      'Five 100-g masses (1.0 N to 5.0 N, taking g = 10 m/s²) are hung sequentially on a stainless steel spring. Using the least-squares loading sums below, compute the spring constant k (slope m) and y-intercept b.',
-      2
-    ),
+    originalProblem: (() => {
+      const trials = [
+        { m: 0.1, x: 0.006 },
+        { m: 0.2, x: 0.011 },
+        { m: 0.3, x: 0.0165 },
+        { m: 0.4, x: 0.022 },
+        { m: 0.5, x: 0.027 },
+      ];
+      const extraFields: ProblemAnswerField[] = [];
+      const rows: DataTableCell[][] = trials.map((t, idx) => {
+        const i = idx + 1;
+        const F = roundTo(t.m * 10, 1);
+        const x2 = roundTo(t.x * t.x, 6);
+        const xF = roundTo(t.x * F, 4);
+        extraFields.push(
+          { key: `F_${i}`, label: `F${i}`, unit: 'N', expectedValue: F, tolerance: 0.05, decimals: 1 },
+          { key: `x2_${i}`, label: `x${i}²`, unit: 'm²', expectedValue: x2, tolerance: 0.00001, decimals: 6 },
+          { key: `xF_${i}`, label: `x${i}·F${i}`, unit: 'N·m', expectedValue: xF, tolerance: 0.0005, decimals: 4 }
+        );
+        return [
+          String(i),
+          t.m.toFixed(3),
+          { inputKey: `F_${i}`, exampleValue: F.toFixed(1), placeholder: 'mg', decimals: 1 },
+          t.x.toFixed(4),
+          { inputKey: `x2_${i}`, exampleValue: x2.toFixed(6), placeholder: 'x²', decimals: 6 },
+          { inputKey: `xF_${i}`, exampleValue: xF.toFixed(4), placeholder: 'x·F', decimals: 4 },
+        ];
+      });
+      extraFields.push(
+        { key: 'sumF', label: 'ΣF', unit: 'N', expectedValue: 15.0, tolerance: 0.1, decimals: 1 },
+        { key: 'sumX', label: 'Σx', unit: 'm', expectedValue: 0.0825, tolerance: 0.0005, decimals: 4 },
+        { key: 'sumX2', label: 'Σx²', unit: 'm²', expectedValue: 0.001642, tolerance: 0.00002, decimals: 6 },
+        { key: 'sumXY', label: 'Σ(xF)', unit: 'N·m', expectedValue: 0.3005, tolerance: 0.002, decimals: 4 }
+      );
+      rows.push([
+        'Totals (Σ)',
+        '—',
+        { inputKey: 'sumF', exampleValue: '15.0', placeholder: 'ΣF', decimals: 1 },
+        { inputKey: 'sumX', exampleValue: '0.0825', placeholder: 'Σx', decimals: 4 },
+        { inputKey: 'sumX2', exampleValue: '0.001642', placeholder: 'Σx²', decimals: 6 },
+        { inputKey: 'sumXY', exampleValue: '0.3005', placeholder: 'Σ(xF)', decimals: 4 },
+      ]);
+      return buildLeastSquaresInstance(
+        5,
+        0.0825,
+        15.0,
+        0.001642,
+        0.3005,
+        'm',
+        'N',
+        'Five 100-g masses (taking g = 10 m/s²) are hung sequentially on a stainless steel spring. Keep the measured masses m and displacements x, calculate Load F = mg, x², x·F, and all column Totals in Table 7.1, then solve for spring constant k (slope m) and y-intercept b.',
+        2,
+        {
+          title: 'Table 7.1 — Stainless Steel Spring Loading Data (g = 10 m/s²)',
+          headers: ['Trial', 'Mass m (kg)', 'Load F = mg (N)', 'Disp. x (m)', 'x² (m²)', 'x·F (N·m)'],
+          rows,
+        },
+        extraFields,
+        ['N = 5 loading trials', 'Acceleration g = 10 m/s² (compute F = mg, x², x·F, and Totals in table)']
+      );
+    })(),
     generateVariant: () => {
       const n = 5;
       const trueK = randInt(85, 220);
@@ -793,24 +1077,67 @@ export const PROBLEM_TEMPLATES: ProblemTemplate[] = [
         sy = 0,
         sx2 = 0,
         sxy = 0;
+      const extraFields: ProblemAnswerField[] = [];
+      const rows: DataTableCell[][] = [];
       for (let i = 1; i <= n; i++) {
-        const F = i * 1.0;
+        const mKg = i * 0.1;
+        const F = roundTo(mKg * 10, 1);
         const x = roundTo(F / trueK + (Math.random() - 0.5) * 0.0008, 4);
+        const x2 = roundTo(x * x, 6);
+        const xF = roundTo(x * F, 4);
         sx += x;
         sy += F;
         sx2 += x * x;
         sxy += x * F;
+        extraFields.push(
+          { key: `F_${i}`, label: `F${i}`, unit: 'N', expectedValue: F, tolerance: 0.05, decimals: 1 },
+          { key: `x2_${i}`, label: `x${i}²`, unit: 'm²', expectedValue: x2, tolerance: 0.00001, decimals: 6 },
+          { key: `xF_${i}`, label: `x${i}·F${i}`, unit: 'N·m', expectedValue: xF, tolerance: 0.0005, decimals: 4 }
+        );
+        rows.push([
+          String(i),
+          mKg.toFixed(3),
+          { inputKey: `F_${i}`, exampleValue: F.toFixed(1), placeholder: 'mg', decimals: 1 },
+          x.toFixed(4),
+          { inputKey: `x2_${i}`, exampleValue: x2.toFixed(6), placeholder: 'x²', decimals: 6 },
+          { inputKey: `xF_${i}`, exampleValue: xF.toFixed(4), placeholder: 'x·F', decimals: 4 },
+        ]);
       }
+      const sumXRounded = roundTo(sx, 4);
+      const sumYRounded = roundTo(sy, 1);
+      const sumX2Rounded = roundTo(sx2, 6);
+      const sumXYRounded = roundTo(sxy, 4);
+      extraFields.push(
+        { key: 'sumF', label: 'ΣF', unit: 'N', expectedValue: sumYRounded, tolerance: 0.1, decimals: 1 },
+        { key: 'sumX', label: 'Σx', unit: 'm', expectedValue: sumXRounded, tolerance: 0.0005, decimals: 4 },
+        { key: 'sumX2', label: 'Σx²', unit: 'm²', expectedValue: sumX2Rounded, tolerance: 0.00002, decimals: 6 },
+        { key: 'sumXY', label: 'Σ(xF)', unit: 'N·m', expectedValue: sumXYRounded, tolerance: 0.002, decimals: 4 }
+      );
+      rows.push([
+        'Totals (Σ)',
+        '—',
+        { inputKey: 'sumF', exampleValue: sumYRounded.toFixed(1), placeholder: 'ΣF', decimals: 1 },
+        { inputKey: 'sumX', exampleValue: sumXRounded.toFixed(4), placeholder: 'Σx', decimals: 4 },
+        { inputKey: 'sumX2', exampleValue: sumX2Rounded.toFixed(6), placeholder: 'Σx²', decimals: 6 },
+        { inputKey: 'sumXY', exampleValue: sumXYRounded.toFixed(4), placeholder: 'Σ(xF)', decimals: 4 },
+      ]);
       return buildLeastSquaresInstance(
         n,
-        roundTo(sx, 4),
-        roundTo(sy, 1),
-        roundTo(sx2, 6),
-        roundTo(sxy, 4),
+        sumXRounded,
+        sumYRounded,
+        sumX2Rounded,
+        sumXYRounded,
         'm',
         'N',
-        'Five standard loads (1.0 N to 5.0 N) stretch a spiral spring. Using the loading summation data below, compute the spring constant k (slope m) and intercept b.',
-        2
+        'Five standard masses stretch a spiral spring (g = 10 m/s²). Calculate Load F = mg, x², x·F, and all Totals inside the table, then solve for spring constant k (slope m) and intercept b.',
+        2,
+        {
+          title: 'Generated Spring Loading Data (g = 10 m/s²)',
+          headers: ['Trial', 'Mass m (kg)', 'Load F = mg (N)', 'Disp. x (m)', 'x² (m²)', 'x·F (N·m)'],
+          rows,
+        },
+        extraFields,
+        ['N = 5 loading trials', 'Acceleration g = 10 m/s² (compute F = mg, x², x·F, and Totals in table)']
       );
     },
   },
@@ -871,15 +1198,38 @@ export const PROBLEM_TEMPLATES: ProblemTemplate[] = [
     difficulty: 'Standard',
     conceptTag: 'Simple Harmonic Motion',
     examTip: 'If L is in cm, slope is in s²/cm, so g = 4π² / slope comes out in cm/s² (compare against 980 cm/s²).',
-    originalProblem: buildPendulumInstance(120, 50, 109.16, 0.0409),
+    originalProblem: buildPendulumInstance(120, 50, 109.16, 0.0409, [
+      { L: 120, cycles: 50, tTotal: 109.16 },
+      { L: 100, cycles: 50, tTotal: 99.02 },
+      { L: 80, cycles: 50, tTotal: 87.8 },
+      { L: 60, cycles: 50, tTotal: 74.14 },
+      { L: 40, cycles: 50, tTotal: 58.37 },
+      { L: 20, cycles: 50, tTotal: 43.4 },
+    ]),
     generateVariant: () => {
-      const L = randChoice([60, 80, 100, 120, 140]);
       const cycles = randChoice([40, 50]);
       const gSim = 955 + Math.random() * 50;
-      const tIdeal = cycles * 2 * Math.PI * Math.sqrt(L / gSim);
-      const tTotal = roundTo(tIdeal, 2);
-      const slopeCm = roundTo((4 * Math.PI * Math.PI) / gSim, 5);
-      return buildPendulumInstance(L, cycles, tTotal, slopeCm);
+      const runs = [120, 100, 80, 60, 40, 20].map((len) => {
+        const idealT = cycles * 2 * Math.PI * Math.sqrt(len / gSim);
+        const jitter = (Math.random() - 0.5) * 1.2;
+        return { L: len, cycles, tTotal: roundTo(idealT + jitter, 2) };
+      });
+      let sL = 0,
+        sL2 = 0,
+        sT2 = 0,
+        sLT2 = 0;
+      for (const r of runs) {
+        const T = r.tTotal / r.cycles;
+        const T2 = T * T;
+        sL += r.L;
+        sL2 += r.L * r.L;
+        sT2 += T2;
+        sLT2 += r.L * T2;
+      }
+      const n = runs.length;
+      const slopeCm = roundTo((n * sLT2 - sL * sT2) / (n * sL2 - sL * sL), 5);
+      const target = randChoice(runs.slice(0, 4));
+      return buildPendulumInstance(target.L, target.cycles, target.tTotal, slopeCm, runs);
     },
   },
   {

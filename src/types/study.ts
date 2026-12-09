@@ -65,12 +65,23 @@ export interface ProblemAnswerField {
   decimals?: number;
 }
 
+export interface TableInputCell {
+  inputKey: string;
+  exampleValue: string;
+  placeholder?: string;
+  decimals?: number;
+}
+
+export type DataTableCell = string | TableInputCell;
+
 export interface GeneratedProblemInstance {
   prompt: string;
   givenList: string[];
+  practiceGivenList?: string[];
   dataTable?: {
+    title?: string;
     headers: string[];
-    rows: string[][];
+    rows: DataTableCell[][];
   };
   answerFields: ProblemAnswerField[];
   ladders: LadderBlock[];

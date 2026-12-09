@@ -15,18 +15,18 @@ interface LadderSolutionProps {
 export const LadderSolution: React.FC<LadderSolutionProps> = ({ ladder, compact = false }) => {
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden ${
+      className={`rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden max-w-full ${
         compact ? 'text-xs' : 'text-sm'
       }`}
     >
-      <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-        <span className="font-semibold text-slate-800 dark:text-slate-100">{ladder.title}</span>
+      <div className="px-3.5 sm:px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-semibold text-slate-800 dark:text-slate-100 min-w-0">{ladder.title}</span>
         <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400 whitespace-nowrap shrink-0">
           Step-by-Step Ladder
         </span>
       </div>
 
-      <div className={compact ? 'p-3.5 space-y-3' : 'p-4 sm:p-5 space-y-4'}>
+      <div className={compact ? 'p-3.5 space-y-3' : 'p-3.5 sm:p-5 space-y-4'}>
         {/* Given */}
         <div className="space-y-1">
           <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Given</div>
@@ -34,7 +34,7 @@ export const LadderSolution: React.FC<LadderSolutionProps> = ({ ladder, compact 
             {ladder.given.map((item, idx) => (
               <div
                 key={idx}
-                className="px-2.5 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60"
+                className="px-2.5 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 break-words"
               >
                 {item}
               </div>
@@ -59,7 +59,7 @@ export const LadderSolution: React.FC<LadderSolutionProps> = ({ ladder, compact 
               const parts = st.expression.split(/\s*=\s*/);
               const splitMultiEquals = parts.length > 2 && !st.expression.includes('⇒');
               return (
-                <div key={idx} className="px-3.5 py-2.5 flex flex-col gap-1">
+                <div key={idx} className="px-3 sm:px-3.5 py-2.5 flex flex-col gap-1 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{st.stepLabel}</span>
                     {st.note && (
@@ -67,7 +67,7 @@ export const LadderSolution: React.FC<LadderSolutionProps> = ({ ladder, compact 
                     )}
                   </div>
                   {splitMultiEquals ? (
-                    <div className="pl-2 font-mono text-xs sm:text-sm text-slate-900 dark:text-slate-100 space-y-1">
+                    <div className="pl-2 font-mono text-xs sm:text-sm text-slate-900 dark:text-slate-100 space-y-1 overflow-x-auto">
                       <div className="font-medium">
                         {parts[0]} = {parts[1]}
                       </div>
@@ -89,9 +89,9 @@ export const LadderSolution: React.FC<LadderSolutionProps> = ({ ladder, compact 
         </div>
 
         {/* Final Answer */}
-        <div className="px-3.5 py-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 flex items-start gap-2.5">
+        <div className="px-3.5 py-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 flex items-start gap-2.5 min-w-0">
           <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
-          <div className="font-mono text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+          <div className="font-mono text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200 break-words min-w-0">
             Final Answer: {ladder.finalAnswer}
           </div>
         </div>
