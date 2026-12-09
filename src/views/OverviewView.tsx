@@ -13,6 +13,7 @@ import { LESSONS } from '../data/lessons';
 import { PROBLEM_TEMPLATES } from '../data/examplesAndGenerators';
 import { QUIZ_QUESTIONS } from '../data/quizzes';
 import { ActivityId, NavTab, StudyState } from '../types/study';
+import { PhyLogo } from '../components/PhyLogo';
 
 interface OverviewViewProps {
   studyState: StudyState;
@@ -62,8 +63,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       {/* Hero Banner */}
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-8">
         <div className="max-w-3xl space-y-3">
-          <div className="text-xs font-medium text-sky-700 dark:text-sky-400">
-            PHYS 101L · Offline Lab Workbook &amp; Exam Reviewer · Error Analysis &amp; Activities 1–10
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-sky-700 dark:text-sky-400">
+            <PhyLogo className="w-5 h-5 shrink-0" />
+            <span>PHY 71 · Offline Lab Workbook &amp; Exam Reviewer · Error Analysis &amp; Activities 1–10</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Physics Laboratory Exam Reviewer &amp; Step-by-Step Solver

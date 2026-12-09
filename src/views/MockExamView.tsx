@@ -137,11 +137,19 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ mockHistory, onSaveA
               </button>
               <button
                 type="button"
-                onClick={() => startExam(QUIZ_QUESTIONS.length, 25)}
+                onClick={() =>
+                  startExam(
+                    QUIZ_QUESTIONS.length,
+                    Math.max(25, Math.round((QUIZ_QUESTIONS.length * 0.5) / 5) * 5)
+                  )
+                }
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold whitespace-nowrap"
               >
                 <Play className="w-4 h-4 shrink-0" />
-                <span>Full {QUIZ_QUESTIONS.length}-Question Exam (25 min)</span>
+                <span>
+                  Full {QUIZ_QUESTIONS.length}-Question Exam (
+                  {Math.max(25, Math.round((QUIZ_QUESTIONS.length * 0.5) / 5) * 5)} min)
+                </span>
               </button>
             </div>
           </div>

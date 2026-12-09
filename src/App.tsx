@@ -12,6 +12,7 @@ import { GlossaryView } from './views/GlossaryView';
 import { QuickSheetView } from './views/QuickSheetView';
 import { MockExamView } from './views/MockExamView';
 import { StudyHelperDock } from './components/StudyHelperDock';
+import { PhyLogo } from './components/PhyLogo';
 
 const NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
@@ -169,9 +170,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => switchTab('overview', true)}
-            className="min-h-[44px] inline-flex items-center font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            PHYS 101L
+            <PhyLogo className="w-7 h-7 shrink-0" />
+            <span>PHY 71</span>
           </button>
 
           <nav
