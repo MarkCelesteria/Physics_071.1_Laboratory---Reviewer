@@ -173,7 +173,7 @@ export default function App() {
             className="min-h-[44px] inline-flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
             <PhyLogo className="w-7 h-7 shrink-0" />
-            <span>PHY 71</span>
+            <span>PHY 071.1</span>
           </button>
 
           <nav
